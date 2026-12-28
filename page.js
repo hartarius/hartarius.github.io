@@ -28,8 +28,8 @@ const photos={
  axis:[['axis','AXIS · Sistem mimarisi','İYTE Robotik Laboratuvarı','https://robotics.iyte.edu.tr/axis/']],
  ecowheels:[['ecowheels','EcoWheels · TEKNOFEST İzmir 2023','Haberler.com','https://www.haberler.com/teknoloji/teknofest-izmir-de-universite-ogrencileri-tarafindan-gelistirilen-elektrikli-otomobiller-sergileniyo-16374189-haberi/']],
  toyota:[['toyota-staj','Toyota · Gövde bölümü']],
- eco:[['eco-rover','EcoRover · Ön görünüm','DHA / Gündeme Bakış','https://www.gundemebakis.com/ieulu-ogrencilerden-uzay-kesfi-icin-yerli-robot'],['eco-ieu','EcoRover · Yan görünüm','İzmir Ekonomi Üniversitesi','https://www.ieu.edu.tr/tr/news/type/read/id/10181']],
- aks:[['aks-cift','Çift dingilli tekne römorku','AKS Römork','https://www.aksromork.com.tr/'],['aks-tek','Tek dingilli tekne römorku','AKS Römork','https://www.aksromork.com.tr/']]
+ eco:[['eco-kol','EcoRover · Robot kollu prototip','EcoRover','https://ecorover.ieu.app/tr'],['eco-ieu','EcoRover · Yan görünüm','İzmir Ekonomi Üniversitesi','https://www.ieu.edu.tr/tr/news/type/read/id/10181']],
+ aks:[['aks-kurek','Kürek teknesi taşıma römorku','AKS Römork','https://www.aksromork.com.tr/'],['aks-tek','Tek dingilli tekne römorku','AKS Römork','https://www.aksromork.com.tr/']]
 }
 const v=document.querySelector('#viewer'),pic=v.querySelector('img'),[close,prev,next]=v.querySelectorAll('button')
 let list,i
@@ -37,7 +37,7 @@ function show(n){
  i=(n+list.length)%list.length
  const [file,title,credit,url]=list[i]
  pic.parentElement.className='shot '+file
- pic.src=file+(file==='axis'?'.png':'.jpg');pic.alt=title
+ pic.src=file+(file==='axis'?'.png':['aks-kurek','eco-kol'].includes(file)?'.webp':'.jpg');pic.alt=title
  v.querySelector('strong').textContent=title
  v.classList.toggle('single',list.length===1&&!url);v.classList.toggle('sourceOnly',list.length===1&&!!url)
  if(list.length===1&&!url)return
