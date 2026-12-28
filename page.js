@@ -25,6 +25,9 @@ document.querySelectorAll('.copy').forEach(btn=>btn.onclick=async()=>{
 
 ;(()=>{
 const photos={
+ axis:[['axis','AXIS · Sistem mimarisi','İYTE Robotik Laboratuvarı','https://robotics.iyte.edu.tr/axis/']],
+ ecowheels:[['ecowheels','EcoWheels · TEKNOFEST İzmir 2023','Haberler.com','https://www.haberler.com/teknoloji/teknofest-izmir-de-universite-ogrencileri-tarafindan-gelistirilen-elektrikli-otomobiller-sergileniyo-16374189-haberi/']],
+ toyota:[['toyota-staj','Toyota · Gövde bölümü']],
  eco:[['eco-rover','EcoRover · Ön görünüm','DHA / Gündeme Bakış','https://www.gundemebakis.com/ieulu-ogrencilerden-uzay-kesfi-icin-yerli-robot'],['eco-ieu','EcoRover · Yan görünüm','İzmir Ekonomi Üniversitesi','https://www.ieu.edu.tr/tr/news/type/read/id/10181']],
  aks:[['aks-cift','Çift dingilli tekne römorku','AKS Römork','https://www.aksromork.com.tr/'],['aks-tek','Tek dingilli tekne römorku','AKS Römork','https://www.aksromork.com.tr/']]
 }
@@ -34,10 +37,13 @@ function show(n){
  i=(n+list.length)%list.length
  const [file,title,credit,url]=list[i]
  pic.parentElement.className='shot '+file
- pic.src=file+'.jpg';pic.alt=title
+ pic.src=file+(file==='axis'?'.png':'.jpg');pic.alt=title
  v.querySelector('strong').textContent=title
+ v.classList.toggle('single',list.length===1&&!url);v.classList.toggle('sourceOnly',list.length===1&&!!url)
+ if(list.length===1&&!url)return
  const link=document.createElement('a')
  link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=credit+' ↗'
+ if(list.length===1){v.querySelector('span').replaceChildren(link);return}
  v.querySelector('span').replaceChildren((i+1)+' / '+list.length,document.createElement('br'),link)
 }
 document.querySelectorAll('.photos').forEach(b=>b.onclick=()=>{list=photos[b.dataset.set];show(0);v.showModal()})
